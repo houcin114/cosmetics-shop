@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر مواد التجميل</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      text-align: center;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      color: #d6336c;
+      margin: 20px 0;
+    }
+    .products {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+    .product {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 10px;
+      width: 250px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+    }
+    .gallery img, .product img.main {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+      cursor: pointer;
+    }
+    .product img.main {
+      width: 100%;
+      height: auto;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    /* ستايل عرض الصور الكبيرة */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+    .lightbox .controls {
+      margin-top: 10px;
+    }
+    .arrow {
+      cursor: pointer;
+      font-size: 30px;
+      color: white;
+      margin: 0 20px;
+      user-select: none;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌸 متجر مواد التجميل 🌸</h1>
+  <div class="products">
+
+    <!-- المنتج الأول مع 10 صور -->
+    <div class="product">
+      <h3>أحمر شفاه</h3>
+      <div class="gallery">
+        <img src="lipstick1.jpg" alt="أحمر شفاه 1">
+        <img src="lipstick2.jpg" alt="أحمر شفاه 2">
+        <img src="lipstick3.jpg" alt="أحمر شفاه 3">
+        <img src="lipstick4.jpg" alt="أحمر شفاه 4">
+        <img src="lipstick5.jpg" alt="أحمر شفاه 5">
+        <img src="lipstick6.jpg" alt="أحمر شفاه 6">
+        <img src="lipstick7.jpg" alt="أحمر شفاه 7">
+        <img src="lipstick8.jpg" alt="أحمر شفاه 8">
+        <img src="lipstick9.jpg" alt="أحمر شفاه 9">
+        <img src="lipstick10.jpg" alt="أحمر شفاه 10">
+      </div>
+      <p>السعر: 1500 دج</p>
+      <a class="btn" href="https://wa.me/21398968518?text=طلب%20أحمر%20شفاه">اطلب عبر واتساب</a>
+    </div>
+
+    <!-- المنتج الثاني -->
+    <div class="product">
+      <h3>كريم أساس</h3>
+      <img src="foundation.jpg" alt="كريم أساس" class="main">
+      <p>السعر: 2500 دج</p>
+      <a class="btn" href="https://wa.me/21398968518?text=طلب%20كريم%20أساس">اطلب عبر واتساب</a>
+    </div>
+
+    <!-- المنتج الثالث -->
+    <div class="product">
+      <h3>عطر نسائي</h3>
+      <img src="perfume.jpg" alt="عطر نسائي" class="main">
+      <p>السعر: 3500 دج</p>
+      <a class="btn" href="https://wa.me/21398968518?text=طلب%20عطر%20نسائي">اطلب عبر واتساب</a>
+    </div>
+
+  </div>
+
+  <!-- نافذة الصورة الكبيرة -->
+  <div class="lightbox" id="lightbox">
+    <span class="close" id="close">&times;</span>
+    <img id="lightbox-img" src="" alt="">
+    <div class="controls">
+      <span class="arrow" id="prev">&#10094;</span>
+      <span class="arrow" id="next">&#10095;</span>
+    </div>
+  </div>
+
+  <script>
+    const images = document.querySelectorAll(".gallery img, .product img.main");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeBtn = document.getElementById("close");
+    const nextBtn = document.getElementById("next");
+    const prevBtn = document.getElementById("prev");
+
+    let currentIndex = 0;
+    let allImages = [];
+
+    images.forEach(img => allImages.push(img.src));
+
+    images.forEach((img, index) => {
+      img.addEventListener("click", () => {
+        lightbox.style.display = "flex";
+        lightboxImg.src = img.src;
+        currentIndex = index;
+      });
+    });
+
+    closeBtn.addEventListener("click", () => {
+      lightbox.style.display = "none";
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % allImages.length;
+      lightboxImg.src = allImages[currentIndex];
+    });
+
+    prevBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + allImages.length) % allImages.length;
+      lightboxImg.src = allImages[currentIndex];
+    });
+
+    // 👉 دعم السحب بالإصبع (Swipe)
+    let startX = 0;
+
+    lightbox.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    });
+
+    lightbox.addEventListener("touchend", (e) => {
+      let endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) {
+        // سحب لليسار → صورة جديدة
+        currentIndex = (currentIndex + 1) % allImages.length;
+        lightboxImg.src = allImages[currentIndex];
+      } else if (endX - startX > 50) {
+        // سحب لليمين → صورة سابقة
+        currentIndex = (currentIndex - 1 + allImages.length) % allImages.length;
+        lightboxImg.src = allImages[currentIndex];
+      }
+    });
+  </script>
+
+</body>
+</html>
